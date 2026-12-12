@@ -88,6 +88,19 @@ function Contact() {
 
       if (!response.ok) {
         console.error("Submission failed:", data);
+
+        if (response.status === 422 && data.errors) {
+          setErrors(
+            Object.fromEntries(
+              Object.entries(data.errors).map(([field, messages]) => [
+                field,
+                messages[0],
+              ]),
+            ),
+          );
+          return;
+        }
+
         alert(
           data.message ||
             "Could not submit enquiry. Please check the server and form errors.",
@@ -135,7 +148,7 @@ function Contact() {
             <p className="text-sm font-semibold uppercase tracking-widest text-gold">
               Contact Us
             </p>
-             <h1 className="mt-3 text-4xl font-bold md:text-5xl text-white">
+            <h1 className="mt-3 text-4xl font-bold md:text-5xl text-white">
               Let's talk about your project
             </h1>
             <p className="mt-3 max-w-2xl text-slate-300">
@@ -331,8 +344,6 @@ function Contact() {
             >
               Send Message
             </button>
-
-            
           </form>
         </div>
       </section>

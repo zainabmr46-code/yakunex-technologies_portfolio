@@ -13,6 +13,7 @@ class Enquiry extends Model
         'company',
         'need',
         'timeline',
-        'message'
+        'message',
+        'is_archived',
     ];
 }
